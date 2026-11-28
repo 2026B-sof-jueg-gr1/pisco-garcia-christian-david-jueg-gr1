@@ -1,0 +1,39 @@
+name: Publicar en itch.io (opcional)
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: itch-release
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: vars.ITCH_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm run check
+      - run: npm test
+      - run: npm run build
+      - name: Comprobar configuración
+        env:
+          BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
+          ITCH_TARGET: ${{ vars.ITCH_TARGET }}
+        run: |
+          test -n "$BUTLER_API_KEY" || { echo 'Falta el secreto BUTLER_API_KEY'; exit 1; }
+          test -n "$ITCH_TARGET" || { echo 'Falta la variable ITCH_TARGET (usuario/juego)'; exit 1; }
+      - name: Instalar Butler oficial
+        run: |
+          curl --fail --location --retry 3 https://broth.itch.zone/butler/linux-amd64/LATEST/archive/default --output "$RUNNER_TEMP/butler.zip"
+          unzip -q "$RUNNER_TEMP/butler.zip" -d "$RUNNER_TEMP/butler"
+          chmod +x "$RUNNER_TEMP/butler/butler"
+      - name: Subir juego HTML5
+        env:
+          BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
+          ITCH_TARGET: ${{ vars.ITCH_TARGET }}
+        run: '"$RUNNER_TEMP/butler/butler" push dist/itch "${ITCH_TARGET}:html5" --userversion "${GITHUB_SHA}"'

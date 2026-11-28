@@ -1,41 +1,40 @@
 # Último reparto
 
-Juego de conducción y entregas con Phaser 3.90.0. Christian David Pisco García · JUEG GR3.
+Juego de repartos entre dos mundos. Christian David Pisco García · JUEG GR3.
 
-## Jugar
+## Objetivo
 
-`npm start` y abre http://127.0.0.1:4173/mi-primer-juego/ . No hay dependencias que instalar. También funciona con Live Server.
+Nara está atrapada en Eco y el portal de regreso está sin energía. Lleva los núcleos a las estaciones indicadas: hay entregas obligatorias en cada mundo. Después, decide dónde llevar la última batería: al portal azul para regresar o a Nara para liberarla. La batería violeta de reserva permite alimentar ambos circuitos.
 
-Elige 3, 5 o 7 paquetes en el taller. Recórrelos en el orden que quieras y vuelve al círculo del taller cuando hayas entregado todos. Para entregar debes detenerte dentro del círculo durante 0,8 segundos. El indicador superior propone el destino pendiente más cercano; el minimapa muestra todos.
+`npm start` y abre http://127.0.0.1:5173/mi-primer-juego/ . La web de presentación está en http://127.0.0.1:5173/ . No hay dependencias que instalar.
 
-- Flecha arriba / W: acelerar.
-- Izquierda y derecha / A y D: girar. La moto necesita movimiento para girar.
-- Abajo / S: frenar y retroceder al mantener pulsado. En móvil, botón R.
-- Espacio: frenar hasta detenerse, sin retroceder (útil para entregar).
-- P / Escape: pausa; R en teclado: reiniciar turno.
-- Controles táctiles y sonido opcional.
+- ↑ / W: acelerar; ← → / A D: girar; ↓ / S: reversa.
+- Espacio: frenar; Shift: derrapar; E: cruzar un portal o recuperar un núcleo caído, casi detenido.
+- La flecha señala el destino. Si está en el otro mundo, señala un portal conveniente para la ruta.
+- Detén y alinea la moto en el punto de entrega durante un segundo. Se ilumina el edificio y se carga el portal.
+- La velocidad lateral no cambia instantáneamente con el manillar. Derrapes sostenidos y choques fuertes pueden soltar carga; vuelve a recogerla con E.
+- Escudo azul: bloquea un golpe. Flechas naranjas: turbo de seis segundos. Llave inglesa verde: +25 de integridad, sin superar 100. Se recogen al pasar, una vez por recorrido.
+- Batería violeta: reserva opcional para el final conjunto.
+- El tiempo o la integridad agotados terminan el recorrido. No hay combustible, fracturas, cruces forzados ni plazos por paquete.
 
-La carga reduce velocidad máxima y capacidad de giro. Cada entrega aligera la moto. Frena antes de doblar: a velocidad alta necesitas una curva más amplia. El tráfico y las paredes dañan los paquetes; los golpes rápidos hacen más daño. Pierdes al agotar tiempo o integridad. Los contratos tienen 100, 120 y 140 segundos. No hay vidas limitadas: puedes reintentar.
+En los recorridos de 3, 5 y 7 núcleos, los primeros 2, 4 o 6 abastecen estaciones, alternadas entre mundos. El último queda disponible al completar las demás entregas. Hay tres desenlaces de regreso y uno de derrota. No se elige el final en un menú.
 
-La recompensa depende de entregas, tiempo sobrante e integridad. Se conserva un récord por contrato en localStorage, cuando el navegador lo permite.
+Los edificios conservan el aspecto anterior: tejados, ventanas y rótulos, con su variante de Eco. Los símbolos nuevos se aplican a los objetos de la calle: semáforos de tres luces, portales con carga, puntos de entrega, conos y ayudas reconocibles por su icono.
 
-## Implementación
+## Verificación y distribución
 
-- `mi-primer-juego/index.html` y `delivery.css`: taller ilustrado y HUD.
-- `src/delivery.js`: escena Phaser, tráfico, turnos, colisiones y entregas.
-- `src/delivery-rules.js`: conducción, carga, destinos y reglas comprobables.
-- `src/delivery-art.js`: ciudad y vehículos dibujados con Graphics de Phaser.
-- `src/loader.js`: Phaser por CDN con respaldo local tras error o demora.
-- `vendor/`: Phaser 3.90.0 oficial y licencia MIT.
+`npm run check`: sintaxis. `npm test`: reglas. `npm run build`: `dist/web` para Pages y `dist/itch` para HTML5. Para itch, index.html debe ir directamente en la raíz del ZIP.
 
-Los archivos de los prototipos anteriores permanecen como referencia, pero no se cargan. El juego actual no usa clones ni infiltración. Gráficos vectoriales propios, sin imágenes ni fuentes externas.
+[Documento del taller](docs/TALLER.md) · [Verificación](docs/VERIFICACION.md).
 
-## Verificación
+La web y el juego se publican mediante GitHub Actions. El flujo de itch.io está preparado y se habilita con ITCH_ENABLED, ITCH_TARGET y el secreto BUTLER_API_KEY.
 
-`npm test` verifica carga, frenado, reversa, condiciones de entrega, colisiones, conectividad de destinos y puntuación. `npm run check` verifica sintaxis. Prueba manual realizada: menú, selección de contrato, aceleración, frenado y entrega real que actualiza el contador y aligera la moto. Las pruebas no equivalen a completar todos los contratos en dispositivos físicos.
+Arte vectorial y sonido sintetizado para este proyecto, con asistencia de Codex. Phaser 3.90.0 conserva la licencia MIT en vendor. Público orientativo 7+, sin clasificación oficial ESRB/PEGI. Sin compras, anuncios ni analítica propia. Récords y último final guardados localmente. Phaser tiene copia local de respaldo.
 
-## GitHub Pages
+## Enlaces de entrega
 
-Sube los archivos al repositorio y configura Settings → Pages → Deploy from a branch → rama principal → /(root). El index de la raíz redirige a mi-primer-juego/. El trabajo local no implica publicación.
+- Web: https://2026b-sof-jueg-gr1.github.io/pisco-garcia-christian-david-jueg-gr1/
+- Juego: https://2026b-sof-jueg-gr1.github.io/pisco-garcia-christian-david-jueg-gr1/mi-primer-juego/
+- Ficha itch.io: pendiente de conectar la cuenta y publicar.
 
-URL prevista según el remoto: https://2026b-sof-jueg-gr1.github.io/pisco-garcia-christian-david-jueg-gr3/mi-primer-juego/
+El repositorio fue renombrado de jueg-gr3 a jueg-gr1; los enlaces usan el nombre actual.

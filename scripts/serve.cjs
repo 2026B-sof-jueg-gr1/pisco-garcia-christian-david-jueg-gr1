@@ -14,5 +14,6 @@ const server=http.createServer((req,res)=>{
   try { if(fs.statSync(file).isDirectory())file=path.join(file,'index.html'); } catch { res.writeHead(404).end('No encontrado');return; }
   fs.readFile(file,(err,body)=>{if(err){res.writeHead(404).end('No encontrado');return;}res.writeHead(200,{'Content-Type':mime[path.extname(file)]||'application/octet-stream','Cache-Control':'no-cache'}).end(body);});
 });
-server.listen(4173,'127.0.0.1',()=>console.log('ECO listo en http://127.0.0.1:4173/mi-primer-juego/'));
+const port=Number(process.env.PORT)||5173;
+server.listen(port,'127.0.0.1',()=>console.log(`Último reparto listo en http://127.0.0.1:${port}/`));
 server.on('error',error=>{console.error(error.message);process.exitCode=1;});

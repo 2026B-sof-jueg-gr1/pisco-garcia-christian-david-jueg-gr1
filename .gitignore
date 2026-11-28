@@ -1,3 +1,11 @@
 tmp/
 node_modules/
 .DS_Store
+
+dist/
+output/
+
+# Capturas de propuestas descartadas; se conserva la captura vigente.
+docs/entrecalles-escenario.png
+docs/faroles-ciudad.png
+docs/faroles-taller.png

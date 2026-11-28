@@ -1,0 +1,12 @@
+const test=require('node:test'),assert=require('node:assert/strict'),R=require('../mi-primer-juego/src/driving.js');
+const initial={x:0,y:0,speed:210,angle:0};
+const sim=(input,wet=false,seconds=.6)=>{let v={...initial};for(let t=0;t<seconds;t+=1/120)v=R.drive(v,input,1/120,3,wet);return v;};
+test('El derrape separa la dirección de las ruedas del desplazamiento',()=>{const grip=sim({gas:true,right:true}),drift=sim({gas:true,right:true,handbrake:true});assert.ok(drift.slip>grip.slip*2);assert.ok(drift.angle>grip.angle);});
+test('La lluvia conserva más velocidad lateral al girar',()=>{assert.ok(sim({gas:true,right:true},true).slip>sim({gas:true,right:true}).slip);});
+test('Frenada desde 210 termina en reposo y moja tarda más espacio',()=>{const dry=sim({brake:true},false,3),wet=sim({brake:true},true,3);assert.ok(Math.hypot(dry.vx,dry.vy)<.01);assert.ok(wet.x>dry.x+15);});
+test('Frenar una reversa no convierte el vehículo en marcha adelante',()=>{let v={...initial,speed:-60};for(let i=0;i<200;i++){v=R.drive(v,{brake:true,reverse:true},1/60,3);assert.ok(v.speed<=0);}assert.equal(v.speed,0);});
+test('Una bahía rechaza entrega transversal, rápida y desplazada',()=>{const bay={x:400,y:137,angle:0},v={...bay,speed:0,vx:0,vy:0};assert.ok(R.canPark(v,bay));assert.ok(R.canPark({...v,angle:Math.PI},bay));assert.equal(R.canPark({...v,angle:Math.PI/2},bay),false);assert.equal(R.canPark({...v,vx:40},bay),false);assert.equal(R.canPark({...v,y:167},bay),false);});
+test('La moto necesita movimiento para girar',()=>{const v=R.drive({...initial,speed:0},{right:true},.05,3);assert.equal(v.angle,0);});
+test('Retroceder recto no cuenta como un derrape ni suelta carga',()=>{let v={...initial,speed:0};for(let i=0;i<160;i++)v=R.drive(v,{reverse:true},1/60,3);assert.ok(v.speed<0);assert.ok(v.slip<.01);});
+test('La simulación mantiene resultados similares a 60 y 120 FPS',()=>{const run=dt=>{let v={...initial};for(let i=0;i<Math.round(2/dt);i++)v=R.drive(v,{gas:true,right:true},dt,3);return v;};const a=run(1/60),b=run(1/120);assert.ok(Math.hypot(a.x-b.x,a.y-b.y)<12);});
+test('El turbo mejora la aceleración y la velocidad máxima',()=>{let plain={...initial,speed:0},boost={...plain};for(let i=0;i<240;i++){plain=R.drive(plain,{gas:true},1/60,3);boost=R.drive(boost,{gas:true,boost:true},1/60,3);}assert.ok(boost.x>plain.x+100);assert.ok(boost.speed>plain.speed);});

@@ -12,6 +12,8 @@
       new Promise((_, reject) => setTimeout(() => reject(new Error('CDN timeout')), 2500))
     ]).catch(() => window.Phaser ? undefined : load('./vendor/phaser.min.js'));
     await load('./src/delivery-rules.js');
+    await load('./src/campaign.js');
+    await load('./src/driving.js');
     await load('./src/delivery-art.js');
     await load('./src/delivery.js');
   }

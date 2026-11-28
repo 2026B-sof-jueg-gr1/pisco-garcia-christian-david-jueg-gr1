@@ -1,11 +1,12 @@
 {
   "name": "ultimo-reparto",
-  "version": "4.0.0",
+  "version": "6.0.0",
   "private": true,
-  "description": "Juego de conduccion y entregas con Phaser 3",
+  "description": "Mensajería entre dos realidades",
   "scripts": {
     "start": "node scripts/serve.cjs",
-    "test": "node --test tests/delivery.test.cjs",
-    "check": "node --check mi-primer-juego/src/delivery.js && node --check mi-primer-juego/src/delivery-rules.js && node --check mi-primer-juego/src/delivery-art.js && node --check mi-primer-juego/src/loader.js"
+    "test": "node --test tests/delivery.test.cjs tests/campaign.test.cjs tests/driving.test.cjs",
+    "check": "node --check mi-primer-juego/src/delivery.js && node --check mi-primer-juego/src/delivery-rules.js && node --check mi-primer-juego/src/delivery-art.js && node --check mi-primer-juego/src/loader.js && node --check mi-primer-juego/src/campaign.js && node --check landing.js && node --check mi-primer-juego/src/driving.js",
+    "build": "node scripts/build.cjs"
   }
 }
