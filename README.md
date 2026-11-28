@@ -25,7 +25,7 @@ Los edificios conservan el aspecto anterior: tejados, ventanas y rótulos, con s
 
 `npm run check`: sintaxis. `npm test`: reglas. `npm run build`: `dist/web` para Pages y `dist/itch` para HTML5. Para itch, index.html debe ir directamente en la raíz del ZIP.
 
-[Documento del taller](docs/TALLER.md) · [Verificación](docs/VERIFICACION.md).
+[Game Design Document (GDD)](docs/GDD.md) · [Documento del taller](docs/TALLER.md) · [Verificación](docs/VERIFICACION.md).
 
 La web y el juego se publican mediante GitHub Actions. El flujo de itch.io está preparado y se habilita con ITCH_ENABLED, ITCH_TARGET y el secreto BUTLER_API_KEY.
 
