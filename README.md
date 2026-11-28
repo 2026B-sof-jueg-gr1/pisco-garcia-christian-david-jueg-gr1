@@ -35,6 +35,6 @@ Arte vectorial y sonido sintetizado para este proyecto, con asistencia de Codex.
 
 - Web: https://2026b-sof-jueg-gr1.github.io/pisco-garcia-christian-david-jueg-gr1/
 - Juego: https://2026b-sof-jueg-gr1.github.io/pisco-garcia-christian-david-jueg-gr1/mi-primer-juego/
-- Ficha itch.io: pendiente de conectar la cuenta y publicar.
+- Ficha itch.io: https://chris-dpg.itch.io/ultimo-reparto
 
 El repositorio fue renombrado de jueg-gr3 a jueg-gr1; los enlaces usan el nombre actual.

@@ -22,7 +22,11 @@ Se verificó con Chrome y Playwright, resolviendo solicitudes locales desde los 
 - Escenario e interfaz a 390 × 844.
 - Ningún error JavaScript en ese recorrido de integración.
 
-Las transiciones de los desenlaces usaron posiciones asistidas; no demuestran el equilibrio de los tres recorridos completos. Por separado, el primer envío se condujo con controles de teclado, sin alterar posición, tiempo, carga ni recursos, y se completó mediante el estacionamiento normal. No se ha probado en teléfonos físicos ni publicado remotamente.
+Las transiciones de los desenlaces usaron posiciones asistidas; no demuestran el equilibrio de los tres recorridos completos. Por separado, el primer envío se condujo con controles de teclado, sin alterar posición, tiempo, carga ni recursos, y se completó mediante el estacionamiento normal. No se ha probado en teléfonos físicos.
+
+## Publicación verificada
+
+El 28 de noviembre de 2026 se verificó el despliegue de GitHub Pages mediante Actions y la respuesta HTTP 200 de la web, el juego y sus recursos principales. En itch.io se subió el ZIP con index.html en la raíz, se activó su ejecución en navegador y se comprobó el paso desde «Run game» hasta el menú y una partida con tiempo, entregas e integridad. La ficha quedó en estado PUBLISHED, con acceso público, portada y captura. La publicación automática de itch.io sigue pendiente del secreto de Butler; Pages sí está automatizado.
 
 
 ## Corrección de identidad y alcance visual

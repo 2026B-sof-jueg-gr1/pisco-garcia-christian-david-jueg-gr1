@@ -43,9 +43,9 @@ Sin cuentas, anuncios, compras ni analítica propia. Récords y último desenlac
 
 ## Distribución
 
-itch.io sigue siendo la plataforma prevista por su soporte HTML5 y Butler. Game Jolt y Newgrounds son alternativas. No se afirma que exista una ficha publicada.
+Se eligió itch.io por su soporte HTML5 y Butler. El juego está publicado, gratuito y jugable en navegador: https://chris-dpg.itch.io/ultimo-reparto . La ficha incluye portada, captura, controles, créditos y declaración del uso de IA. Game Jolt y Newgrounds son alternativas.
 
-`npm run check`, `npm test` y `npm run build` verifican y preparan los archivos actuales. Pages usa `dist/web`; itch usa `dist/itch` con index.html en la raíz. Los flujos están en `.github/workflows`. Para Pages se necesita GitHub Actions como origen; para itch, cuenta/proyecto HTML, variable `ITCH_ENABLED=true`, `ITCH_TARGET=usuario/juego` y secreto `BUTLER_API_KEY`. No se han publicado estos cambios remotamente.
+`npm run check`, `npm test` y `npm run build` verifican y preparan los archivos actuales. Pages usa `dist/web`; itch usa `dist/itch` con index.html en la raíz. Los flujos están en `.github/workflows`. GitHub Pages ya usa GitHub Actions y publica automáticamente cada cambio en main. La primera versión de itch.io se subió desde su panel. Su automatización opcional permanece desactivada hasta configurar `ITCH_ENABLED=true`, `ITCH_TARGET=chris-dpg/ultimo-reparto` y el secreto `BUTLER_API_KEY`.
 
 Fuentes oficiales: [HTML5](https://itch.io/docs/creators/html5), [Butler](https://itch.io/docs/butler/installing.html), [subidas](https://itch.io/docs/butler/pushing.html), [Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages), [Game Jolt](https://ssr.gamejolt.net/help-docs/creators/game-api), [Newgrounds](https://www.newgrounds.com/wiki/creator-resources/game-dev-resources).
 
